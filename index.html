@@ -1872,8 +1872,11 @@ Ich fühle mich selbst ertappt, was ich da so lese 😂</blockquote>
       <div class="form-row">
         <label for="cf-anliegen">Worum geht's? <span class="required">*</span></label>
         <select id="cf-anliegen" name="anliegen" required>
+          <option value="Astroblick">Astroblick (39 €)</option>
+          <option value="Langfassung + Besprechungs-Call">Geburtsbild-Langfassung + Besprechungs-Call (300 €)</option>
           <option value="1:1 Astro-Reading">1:1 Astro-Reading</option>
           <option value="1 Monat Betreuung">1 Monat Betreuung</option>
+          <option value="Ein Monat in der Tiefe (Vorgespräch)">Ein Monat in der Tiefe: Vorgespräch</option>
           <option value="Astroanalyse, software-gestützt">Astroanalyse, software-gestützt</option>
           <option value="Astroanalyse Premium">Astroanalyse Premium</option>
           <option value="Einzelunterricht">Einzelunterricht</option>
@@ -2308,6 +2311,13 @@ Ich fühle mich selbst ertappt, was ich da so lese 😂</blockquote>
       document.querySelectorAll('.nur-workshop').forEach((o) => o.remove());
     }
   });
+
+  // Vorauswahl über die Adresse (?anliegen=…), z. B. von den Angebotsseiten unter /angebote/
+  (() => {
+    const wert = new URLSearchParams(location.search).get('anliegen');
+    const select = document.getElementById('cf-anliegen');
+    if (wert && select && [...select.options].some((o) => o.value === wert)) select.value = wert;
+  })();
 
   // Angebots-Buttons wählen im Anfrage-Formular das passende Anliegen vor
   document.querySelectorAll('a[data-anliegen]').forEach((link) => {
