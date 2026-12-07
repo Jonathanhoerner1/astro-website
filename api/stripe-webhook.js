@@ -122,11 +122,13 @@ module.exports = async function handler(req, res) {
   const email = (s.customer_details && s.customer_details.email) || '';
   const test = ereignis.livemode ? '' : '🧪 TEST · ';
   const bezahlt = s.payment_status === 'paid' ? '' : `\n⚠️ Zahlung noch offen (${s.payment_status})`;
+  const rabatt = s.total_details && s.total_details.amount_discount
+    ? ` (Rabatt ${euro(s.total_details.amount_discount, s.currency)} · Code eingelöst)` : '';
 
   const text =
     `${test}💫 Neuer Kauf: ${ANGEBOTE[angebot] || angebot}\n` +
     `${name} · ${email}\n` +
-    `Betrag: ${euro(s.amount_total, s.currency)}${bezahlt}\n\n` +
+    `Betrag: ${euro(s.amount_total, s.currency)}${rabatt}${bezahlt}\n\n` +
     `Geburtsdatum: ${feld(s, 'geburtsdatum')}\n` +
     `Geburtszeit: ${feld(s, 'geburtszeit')}\n` +
     `Geburtsort: ${feld(s, 'geburtsort')}\n\n` +
