@@ -130,7 +130,9 @@ module.exports = async function handler(req, res) {
     `Geburtsdatum: ${feld(s, 'geburtsdatum')}\n` +
     `Geburtszeit: ${feld(s, 'geburtszeit')}\n` +
     `Geburtsort: ${feld(s, 'geburtsort')}\n\n` +
-    `Stripe: ${s.id}`;
+    `Stripe: ${s.id}\n\n` +
+    `✅ Bestätigungsmail geht automatisch raus.\n` +
+    `➡️ Claude Code öffnen: Vorgang + Bestellblatt werden automatisch angelegt.`;
 
   try {
     await telegram(text);
