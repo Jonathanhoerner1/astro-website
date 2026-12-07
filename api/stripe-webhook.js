@@ -12,6 +12,7 @@
 // Geburtsdaten gehen nur an Jonathans Telegram, nie nach Brevo (CRM ohne Geburts-/Gesundheitsdaten).
 
 const crypto = require('crypto');
+const { bestaetigungSenden } = require('./_bestaetigung');
 
 const LISTE_KUNDEN = 3;          // Brevo-Liste "Kund:innen"
 const TOLERANZ_SEKUNDEN = 300;   // Stripe-Empfehlung gegen Wiederholungsangriffe
@@ -131,16 +132,26 @@ module.exports = async function handler(req, res) {
     `Geburtsort: ${feld(s, 'geburtsort')}\n\n` +
     `Stripe: ${s.id}`;
 
-  // Brevo-Fehler nur protokollieren: ein Wiederholungsversuch würde sonst die Telegram-Nachricht doppeln.
-  try { await brevoKontakt(email, name); } catch (e) { console.error('Brevo', s.id, e.message || e); }
-
   try {
     await telegram(text);
   } catch (e) {
     console.error('Telegram', s.id, e.message || e);
-    // 500 → Stripe versucht es später noch einmal (bis zu 3 Tage).
+    // 500 → Stripe versucht es später noch einmal (bis zu 3 Tage). Bis hierhin ist nichts an Kund:innen raus.
     res.status(500).json({ ok: false });
     return;
+  }
+
+  // Ab hier nur noch protokollieren: ein Wiederholungsversuch würde sonst Telegram doppeln.
+  try { await brevoKontakt(email, name); } catch (e) { console.error('Brevo', s.id, e.message || e); }
+
+  const datum = new Date((s.created || Date.now() / 1000) * 1000)
+    .toLocaleDateString('de-DE', { timeZone: 'Europe/Berlin', day: '2-digit', month: '2-digit', year: 'numeric' });
+  try {
+    const raus = await bestaetigungSenden({ email, name, angebot, betrag: euro(s.amount_total, s.currency), datum });
+    if (!raus) throw new Error('keine Mail (Adresse oder Angebot fehlt)');
+  } catch (e) {
+    console.error('Bestätigung', s.id, e.message || e);
+    try { await telegram(`⚠️ Bestätigungsmail an ${email || '–'} ist NICHT rausgegangen (${ANGEBOTE[angebot] || angebot}). Bitte selbst schreiben.`); } catch (_) {}
   }
   res.status(200).json({ ok: true });
 };
