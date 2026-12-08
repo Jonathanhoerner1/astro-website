@@ -1672,7 +1672,19 @@
       </div>
     </div>
 
-    <div class="product">
+    <div class="product" data-bis="2026-12-31" style="border-color:rgba(232,199,122,.6);box-shadow:0 0 40px rgba(212,175,55,.18)">
+      <img class="product-bild" src="angebote/bilder/weihnachten/buch-geschenk.jpg" width="1200" height="675" loading="lazy" style="aspect-ratio:16/9;object-fit:cover" alt="Geburtsbild-Analyse als Weihnachtsgeschenk mit roter Schleife">
+      <div class="product-num">iv</div>
+      <h3 class="product-title">Astroanalyse Premium · <em>Christmas Edition</em></h3>
+      <p class="product-tagline">Weihnachts-Sonderedition · nur 22 Plätze · bis 31.12.</p>
+      <p class="product-desc">Zu Weihnachten wird meine Premium-Analyse größer: die vollständige Langfassung mit 80 bis 90 Seiten, von Hand geschrieben, in Premium-Ausstattung mit Kapitel-Auftakten, Gold-Initialen, Siegel und auf Wunsch einem Porträt-Cover. Für dich oder zum Verschenken.</p>
+      <div class="product-footer">
+        <div class="product-price">111<small>,00 €</small></div>
+        <a href="angebote/weihnachten.html" class="product-link">Sichern →</a>
+      </div>
+    </div>
+
+    <div class="product" data-ab="2027-01-01" style="display:none">
       <img class="product-bild" src="geburtsbild-analyse.jpg" width="1200" height="675" loading="lazy" alt="Einblick in die Premium-Geburtsbild-Analyse: Deckblatt, Radix, Elemente und Konstellationen als aufgefächerte Seiten">
       <div class="product-num">iv</div>
       <h3 class="product-title">Astroanalyse Premium</h3>
@@ -2375,6 +2387,11 @@ Ich fühle mich selbst ertappt, was ich da so lese 😂</blockquote>
   };
   window.addEventListener('hashchange', rechtstextAusAdresse);
   rechtstextAusAdresse();
+
+  // Blöcke, die erst ab einem Datum erscheinen (z. B. normale Karte nach einer Aktion)
+  document.querySelectorAll('[data-ab]').forEach((el) => {
+    if (new Date() >= new Date(el.dataset.ab + 'T00:00:00')) el.style.display = '';
+  });
 
   // Zeitlich begrenzte Blöcke verschwinden nach ihrem Datum von selbst (samt Formular-Option)
   document.querySelectorAll('[data-bis]').forEach((el) => {
