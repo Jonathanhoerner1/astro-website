@@ -36,6 +36,14 @@ const TEXTE = {
       'Falls du deine Geburtszeit nicht genau kennst oder dich bei den Daten vertippt hast: Antworte einfach auf diese Mail.',
     ],
   },
+  christmas_edition: {
+    art: 'pdf', titel: 'Deine High Premium Christmas Edition', betreff: 'Danke & frohe Weihnachten! Deine Christmas Edition ist bestellt ✦',
+    absaetze: [
+      'schön, dass du da bist, und frohe Weihnachten! Deine Bestellung ist angekommen.',
+      'Innerhalb von 48 Stunden melde ich mich bei dir, mit ein paar Fragen zu deinem Leben, damit deine Langfassung wirklich zu dir passt. Wenn du magst, schickst du mir dann ein Foto von dir (oder von dem Menschen, den du beschenkst): Daraus wird das Porträt im Gemälde-Stil auf dem Cover. Ohne Foto bekommt deine Analyse ein Kosmos-Cover.',
+      'Verschenkst du die Analyse? Dann schreib mir einfach als Antwort auf diese Mail, für wen sie ist. Falls du die Geburtszeit nicht genau kennst oder dich bei den Daten vertippt hast: ebenfalls kurz antworten.',
+    ],
+  },
   begleitung: {
     art: 'dienst', titel: 'Deine Monats-Begleitung', betreff: 'Danke! Deine Begleitung startet ✦',
     absaetze: [

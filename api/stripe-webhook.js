@@ -21,6 +21,7 @@ const ANGEBOTE = {
   astroblick: 'Astroblick',
   reading: '1:1-Reading',
   langfassung_call: 'Langfassung + Call',
+  christmas_edition: 'High Premium Christmas Edition',
   begleitung: 'Monats-Begleitung',
 };
 
