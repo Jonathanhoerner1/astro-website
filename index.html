@@ -1449,6 +1449,14 @@
 
   .reveal { opacity: 0; transform: translateY(40px); transition: opacity 1s ease, transform 1s ease; }
   .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* Hero: rundes Tierkreis-Profilbild (10.12.2026) */
+  .hero-portrait-wrap { aspect-ratio: 1/1; max-width: 500px; }
+  .hero-portrait { border-radius: 50%;
+    box-shadow: 0 0 0 1px rgba(212,175,55,.35), 0 0 90px rgba(212,175,55,.28), 0 20px 60px rgba(0,0,0,.5); }
+  .founder-name { display:flex; align-items:center; gap:18px; }
+  .founder-avatar { width:72px; height:72px; border-radius:50%; object-fit:cover; flex:none;
+    box-shadow: 0 0 0 2px var(--gold), 0 0 0 5px rgba(212,175,55,.18), 0 6px 18px rgba(0,0,0,.45); }
 </style>
 </head>
 <body>
@@ -1499,7 +1507,7 @@
     </div>
 
     <div class="hero-portrait-wrap">
-      <img src="jonathan-portrait.jpg" alt="Jonathan Hörner — AstroJohnny" class="hero-portrait" />
+      <img src="jonathan-tierkreis.jpg" width="1000" height="1000" alt="Jonathan Hörner – Astro Johnny im goldenen Tierkreis" class="hero-portrait" />
       <div class="portrait-tag">AstroJohnny</div>
     </div>
   </div>
@@ -1590,7 +1598,7 @@
     </div>
     <div class="founder-text">
       <span class="section-label">Hinter dem Kosmos</span>
-      <h2 style="font-size: 38px; margin-bottom: 24px;">Jonathan <em>Hörner</em></h2>
+      <h2 class="founder-name" style="font-size: 38px; margin-bottom: 24px;"><img src="jonathan-avatar.jpg" width="360" height="360" loading="lazy" alt="Jonathan Hörner" class="founder-avatar"><span>Jonathan <em>Hörner</em></span></h2>
       <p>2021 begann meine Reise mit Astrologie.</p>
       <p>2022 beschäftigte ich mich intensiv mit den inneren Zwängen und unbewussten Mustern hinter den Sternzeichen und Konstellationen.</p>
       <p>Durch die Ausbildung in der AstroPolarity-Lehre (2023–2024) vertiefte sich dieser Blick nochmals erheblich: Astrologie wurde für mich immer mehr zu einem Werkzeug, um tiefe emotionale Prägungen und unbewusste Dynamiken sichtbar zu machen.</p>
