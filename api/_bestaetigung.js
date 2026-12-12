@@ -41,7 +41,16 @@ const TEXTE = {
     absaetze: [
       'schön, dass du da bist, und frohe Weihnachten! Deine Bestellung ist angekommen.',
       'Innerhalb von 48 Stunden melde ich mich bei dir, mit ein paar Fragen zu deinem Leben, damit deine Langfassung wirklich zu dir passt. Wenn du magst, schickst du mir dann ein Foto von dir (oder von dem Menschen, den du beschenkst): Daraus wird das Porträt im Gemälde-Stil auf dem Cover. Ohne Foto bekommt deine Analyse ein Kosmos-Cover.',
-      'Verschenkst du die Analyse? Dann schreib mir einfach als Antwort auf diese Mail, für wen sie ist. Falls du die Geburtszeit nicht genau kennst oder dich bei den Daten vertippt hast: ebenfalls kurz antworten.',
+      'Verschenkst du die Analyse? Dann ist hier dein Gutschein zum Ausdrucken, die Namen kannst du darauf selbst eintragen: <a href="https://www.astro-johnny.com/angebote/gutschein.html" style="color:#c9a45c;">Gutschein öffnen</a>. Schreib mir kurz als Antwort, für wen sie ist. Soll die Analyse direkt an die beschenkte Person gehen, schick mir ihre Mail-Adresse mit. Falls du die Geburtszeit nicht genau kennst oder dich bei den Daten vertippt hast: ebenfalls kurz antworten.',
+    ],
+  },
+  christmas_geschenk: {
+    art: 'pdf', titel: 'Dein Geschenk ist bereit', produkt: 'High Premium Christmas Edition (Geschenk)', betreff: 'Dein Weihnachtsgeschenk ist bereit: der Gutschein ✦',
+    absaetze: [
+      'danke dir und frohe Weihnachten! Du verschenkst die High Premium Christmas Edition: eine vollständige Geburtsbild-Analyse mit 150 bis 160 Seiten in Premium-Ausstattung.',
+      '__GUTSCHEIN__',
+      'So geht es weiter: Die beschenkte Person schickt mir zum Einlösen ihr Geburtsdatum, ihre Geburtszeit und ihren Geburtsort an hallo@astro-johnny.com. Dann melde ich mich innerhalb von 48 Stunden und sage, wann die Analyse fertig ist. Wer mag, schickt ein Foto mit, daraus wird das Porträt im Gemälde-Stil auf dem Cover.',
+      'Kennst du die Geburtsdaten schon und willst es ihr leichter machen? Antworte einfach auf diese Mail.',
     ],
   },
   begleitung: {
@@ -63,10 +72,32 @@ function esc(s) {
   return String(s ?? '').replace(/[&<>"]/g, (z) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[z]));
 }
 
-function mailBauen({ angebot, vorname, betrag, datum }) {
+function gutscheinLink({ fuer, von, nr }) {
+  const q = new URLSearchParams();
+  if (fuer && fuer !== '–') q.set('fuer', fuer);
+  if (von) q.set('von', von);
+  if (nr) q.set('nr', nr);
+  return `https://www.astro-johnny.com/angebote/gutschein.html?${q.toString()}`;
+}
+
+function gutscheinBlock(g, von) {
+  const zustellung = g.zustellung === 'am24'
+    ? `An Heiligabend bekommt ${esc(g.fuer)} den Gutschein zusätzlich direkt von mir per Mail${g.an && g.an !== '–' ? ` (an ${esc(g.an)})` : ''}, mit deinem Namen als Absender. Du musst nichts mehr tun.`
+    : 'Druck ihn aus oder schick ihn weiter, wie es für dich passt.';
+  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:4px 0 22px 0;background:#26183f;border:1px solid ${GOLD};border-radius:10px;">
+<tr><td style="padding:20px 18px;text-align:center;font-family:${SANS};font-size:15px;line-height:1.6;color:${TEXT};">
+<div style="font-size:11px;letter-spacing:3px;color:${GOLD};text-transform:uppercase;">Dein Gutschein</div>
+<div style="font-family:${SERIF};font-size:30px;color:${HELL};margin:6px 0 2px 0;">für ${esc(g.fuer && g.fuer !== '–' ? g.fuer : 'deinen Lieblingsmenschen')}</div>
+<div style="color:${LEISE};font-size:13px;margin-bottom:14px;">Gutschein-Nr. ${esc(g.nr)}</div>
+<a href="${gutscheinLink({ fuer: g.fuer, von, nr: g.nr })}" style="display:inline-block;background:${GOLD};color:${KARTE};font-weight:600;text-decoration:none;padding:12px 24px;border-radius:999px;">Gutschein öffnen und drucken</a>
+<div style="margin-top:14px;">${zustellung}</div>
+</td></tr></table>`;
+}
+
+function mailBauen({ angebot, vorname, betrag, datum, geschenk, name }) {
   const t = TEXTE[angebot];
   if (!t) return null;
-  const p = (x) => `<p style="margin:0 0 16px 0;">${x}</p>`;
+  const p = (x) => (x === '__GUTSCHEIN__' ? (geschenk ? gutscheinBlock(geschenk, vorname) : '') : `<p style="margin:0 0 16px 0;">${x}</p>`);
   const html = `<!doctype html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(t.betreff)}</title></head>
 <body style="margin:0;padding:0;background:${GRUND};">
@@ -90,7 +121,7 @@ ${t.absaetze.map(p).join('\n')}
 </td></tr>
 <tr><td style="padding:22px 36px 8px 36px;font-family:${SANS};font-size:13px;line-height:1.6;color:${LEISE};">
 <strong style="color:${TEXT};">Deine Bestellung</strong><br>
-${esc(t.titel)} · ${esc(betrag)} · ${esc(datum)}<br>
+${esc(t.produkt || t.titel)} · ${esc(betrag)} · ${esc(datum)}<br>
 Gemäß § 19 UStG wird keine Umsatzsteuer berechnet. Deine Rechnung kommt in einer separaten Mail von Stripe.<br><br>
 ${WIDERRUF[t.art]} Es gelten meine <a href="https://www.astro-johnny.com/#agb" style="color:${LEISE};">AGB mit Widerrufsbelehrung</a>.
 </td></tr>
@@ -104,11 +135,11 @@ Jonathan Hörner · Eschenbach 12 · 91224 Pommelsbrunn<br>
   return { betreff: t.betreff, html };
 }
 
-async function bestaetigungSenden({ email, name, angebot, betrag, datum }) {
+async function bestaetigungSenden({ email, name, angebot, betrag, datum, geschenk }) {
   const schluessel = process.env.BREVO_API_KEY;
   if (!schluessel || !email) return false;
   const vorname = String(name || '').trim().split(/\s+/)[0] || '';
-  const mail = mailBauen({ angebot, vorname, betrag, datum });
+  const mail = mailBauen({ angebot, vorname, betrag, datum, geschenk, name });
   if (!mail) return false;
   const antwort = await fetch('https://api.brevo.com/v3/smtp/email', {
     method: 'POST',
@@ -124,4 +155,4 @@ async function bestaetigungSenden({ email, name, angebot, betrag, datum }) {
   return true;
 }
 
-module.exports = { mailBauen, bestaetigungSenden };
+module.exports = { mailBauen, bestaetigungSenden, gutscheinLink };

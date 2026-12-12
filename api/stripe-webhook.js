@@ -22,6 +22,7 @@ const ANGEBOTE = {
   reading: '1:1-Reading',
   langfassung_call: 'Langfassung + Call',
   christmas_edition: 'High Premium Christmas Edition',
+  christmas_geschenk: '🎁 Christmas Edition als GESCHENK',
   begleitung: 'Monats-Begleitung',
 };
 
@@ -58,7 +59,15 @@ function signaturPruefen(roh, kopf, geheimnis) {
 
 function feld(sitzung, schluessel) {
   const f = (sitzung.custom_fields || []).find((x) => x.key === schluessel);
-  return (f && f.text && f.text.value) || '–';
+  if (!f) return '–';
+  return (f.text && f.text.value) || (f.dropdown && f.dropdown.value) || '–';
+}
+
+// Kurze, lesbare Gutschein-Nummer aus der Stripe-Sitzung (ohne leicht verwechselbare Zeichen).
+function gutscheinNummer(id) {
+  const h = crypto.createHash('sha256').update(String(id)).digest();
+  const z = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  return Array.from(h.subarray(0, 6), (b) => z[b % z.length]).join('');
 }
 
 function euro(cent, waehrung) {
@@ -126,13 +135,21 @@ module.exports = async function handler(req, res) {
   const rabatt = s.total_details && s.total_details.amount_discount
     ? ` (Rabatt ${euro(s.total_details.amount_discount, s.currency)} · Code eingelöst)` : '';
 
+  const geschenk = angebot === 'christmas_geschenk';
+  const nr = gutscheinNummer(s.id);
+  const angaben = geschenk
+    ? `Für: ${feld(s, 'fuer')}\n` +
+      `Zustellung: ${feld(s, 'zustellung') === 'am24' ? `am 24.12. an ${feld(s, 'mailbeschenkt')}` : 'Gutschein an Käufer:in'}\n` +
+      `Gutschein-Nr.: ${nr}\n` +
+      `(Geburtsdaten kommen beim Einlösen per Mail)\n\n`
+    : `Geburtsdatum: ${feld(s, 'geburtsdatum')}\n` +
+      `Geburtszeit: ${feld(s, 'geburtszeit')}\n` +
+      `Geburtsort: ${feld(s, 'geburtsort')}\n\n`;
   const text =
     `${test}💫 Neuer Kauf: ${ANGEBOTE[angebot] || angebot}\n` +
     `${name} · ${email}\n` +
     `Betrag: ${euro(s.amount_total, s.currency)}${rabatt}${bezahlt}\n\n` +
-    `Geburtsdatum: ${feld(s, 'geburtsdatum')}\n` +
-    `Geburtszeit: ${feld(s, 'geburtszeit')}\n` +
-    `Geburtsort: ${feld(s, 'geburtsort')}\n\n` +
+    angaben +
     `Stripe: ${s.id}\n\n` +
     `✅ Bestätigungsmail geht automatisch raus.\n` +
     `➡️ Claude Code öffnen: Vorgang + Bestellblatt werden automatisch angelegt.`;
@@ -152,7 +169,10 @@ module.exports = async function handler(req, res) {
   const datum = new Date((s.created || Date.now() / 1000) * 1000)
     .toLocaleDateString('de-DE', { timeZone: 'Europe/Berlin', day: '2-digit', month: '2-digit', year: 'numeric' });
   try {
-    const raus = await bestaetigungSenden({ email, name, angebot, betrag: euro(s.amount_total, s.currency), datum });
+    const raus = await bestaetigungSenden({
+      email, name, angebot, betrag: euro(s.amount_total, s.currency), datum,
+      geschenk: geschenk ? { fuer: feld(s, 'fuer'), zustellung: feld(s, 'zustellung'), an: feld(s, 'mailbeschenkt'), nr } : null,
+    });
     if (!raus) throw new Error('keine Mail (Adresse oder Angebot fehlt)');
   } catch (e) {
     console.error('Bestätigung', s.id, e.message || e);

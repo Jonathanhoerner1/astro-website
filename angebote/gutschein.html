@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Dein Geschenk-Gutschein · Astro Johnny</title>
+<style>
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:300 600;src:url(../fonts/cormorant-garamond-italic.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:300 600;src:url(../fonts/cormorant-garamond-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:300 600;src:url(../fonts/inter-normal.woff2) format('woff2')}
+:root{--g:#c9a45c;--g2:#ecd082;--t:#f3ecdf;--m:#b8acc9}
+*{box-sizing:border-box}
+html,body{margin:0;background:#0b0618;color:var(--t);font-family:Inter,Helvetica,Arial,sans-serif;font-variant-numeric:lining-nums}
+.buehne{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 14px;gap:22px}
+.karte{position:relative;width:min(100%,880px);aspect-ratio:210/148;border-radius:18px;overflow:hidden;
+ background:radial-gradient(ellipse at 18% 12%,rgba(122,31,61,.55),transparent 55%),radial-gradient(ellipse at 88% 92%,rgba(90,40,140,.6),transparent 55%),linear-gradient(160deg,#241642,#120a24 60%,#0b0618);
+ box-shadow:0 20px 60px rgba(0,0,0,.6);container-type:inline-size}
+.karte canvas{position:absolute;inset:0;width:100%;height:100%}
+.rahmen{position:absolute;inset:2.2cqw;border:.28cqw solid var(--g);border-radius:1.4cqw;box-shadow:inset 0 0 0 .7cqw rgba(201,164,92,.12),0 0 2cqw rgba(236,208,130,.25)}
+.rahmen::before{content:"";position:absolute;inset:1cqw;border:.12cqw solid rgba(236,208,130,.45);border-radius:.9cqw}
+.ecke{position:absolute;color:var(--g2);font-size:2.6cqw;line-height:1;text-shadow:0 0 1.2cqw rgba(236,208,130,.9)}
+.inhalt{position:absolute;inset:5.5cqw 7cqw;display:flex;flex-direction:column;align-items:center;text-align:center}
+.logo{width:8.5cqw;filter:drop-shadow(0 0 1.6cqw rgba(236,208,130,.5))}
+.ueber{margin-top:1.4cqw;font-size:1.45cqw;letter-spacing:.6cqw;text-transform:uppercase;color:var(--g)}
+.fuer{margin-top:1.6cqw;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:3.2cqw;color:var(--m);line-height:1}
+.name{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:7.6cqw;line-height:1.02;color:var(--g2);text-shadow:0 0 2.4cqw rgba(236,208,130,.35)}
+.titel{margin-top:1.2cqw;font-family:'Cormorant Garamond',serif;font-size:3.3cqw;color:var(--t)}
+.text{margin-top:1cqw;font-size:1.55cqw;line-height:1.55;color:#ddd3c4;max-width:62cqw}
+.linie{width:34cqw;height:.14cqw;margin:1.8cqw auto 1.4cqw;background:linear-gradient(90deg,transparent,var(--g),transparent)}
+.fuss{display:flex;justify-content:space-between;align-items:flex-end;width:100%;margin-top:auto;font-size:1.35cqw;color:var(--m);text-align:left}
+.fuss b{display:block;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:2.6cqw;color:var(--t)}
+.fuss .rechts{text-align:right}
+.einloesen{width:min(100%,880px);font-size:15px;line-height:1.6;color:#ddd3c4;background:#1d1236;border:1px solid #3a2a5e;border-radius:14px;padding:18px 22px}
+.einloesen strong{color:var(--g2)}
+.knoepfe{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+button{font:600 15px Inter,sans-serif;background:var(--g);color:#1d1236;border:0;border-radius:999px;padding:12px 24px;cursor:pointer}
+button.leise{background:transparent;color:var(--g2);border:1px solid var(--g)}
+[contenteditable]:focus{outline:1px dashed rgba(236,208,130,.6);outline-offset:.6cqw}
+@page{size:A5 landscape;margin:0}
+@media print{
+ html,body{background:#0b0618;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .buehne{padding:0;min-height:0;display:block}
+ .karte{width:210mm;height:148mm;aspect-ratio:auto;border-radius:0;box-shadow:none}
+ .einloesen,.knoepfe,.buehne>p{display:none}
+}
+</style>
+</head>
+<body>
+<div class="buehne">
+  <div class="karte" id="karte">
+    <canvas id="himmel"></canvas>
+    <div class="rahmen">
+      <span class="ecke" style="left:-1.3cqw;top:-1.3cqw">✦</span><span class="ecke" style="right:-1.3cqw;top:-1.3cqw">✦</span>
+      <span class="ecke" style="left:-1.3cqw;bottom:-1.3cqw">✦</span><span class="ecke" style="right:-1.3cqw;bottom:-1.3cqw">✦</span>
+    </div>
+    <div class="inhalt">
+      <img class="logo" src="bilder/kosmos-logo.png" alt="">
+      <div class="ueber">✦ Ein Geschenk aus dem Kosmos ✦</div>
+      <div class="fuer">für</div>
+      <div class="name" id="name" contenteditable="true" spellcheck="false">dich</div>
+      <div class="titel">High Premium Christmas Edition</div>
+      <div class="text">Deine vollständige Geburtsbild-Analyse, 150 bis 160 Seiten, persönlich für dich erstellt. Auf Wunsch mit deinem Porträt im Gemälde-Stil auf dem Cover.</div>
+      <div class="linie"></div>
+      <div class="fuss">
+        <div><span id="von-label">von</span><b id="von" contenteditable="true" spellcheck="false">Astro Johnny</b></div>
+        <div class="rechts">Einlösen: Geburtsdaten an<br><span style="color:var(--g2)">hallo@astro-johnny.com</span><br><span id="nr"></span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="knoepfe">
+    <button onclick="window.print()">Gutschein drucken oder als PDF sichern</button>
+  </div>
+  <p style="margin:-8px 0 0;color:#8f84a3;font-size:14px;text-align:center">Tipp: Auf die Namen tippen, dann kannst du sie ändern.</p>
+  <div style="display:none">
+  </div>
+  <div class="einloesen">
+    <strong>So wird der Gutschein eingelöst:</strong> Die beschenkte Person schickt ihr Geburtsdatum, ihre Geburtszeit (so genau wie möglich) und ihren Geburtsort an <strong>hallo@astro-johnny.com</strong>, gern mit der Gutschein-Nummer. Wer mag, legt ein Foto für das Porträt-Cover dazu. Dann melde ich mich innerhalb von 48 Stunden und sage, wann die Analyse fertig ist.
+  </div>
+</div>
+<script>
+const q=new URLSearchParams(location.search);
+const sauber=s=>(s||'').replace(/[<>]/g,'').trim().slice(0,40);
+const fuer=sauber(q.get('fuer')),von=sauber(q.get('von')),nr=sauber(q.get('nr'));
+if(fuer)document.getElementById('name').textContent=fuer;
+if(von)document.getElementById('von').textContent=von;
+if(nr)document.getElementById('nr').textContent='Gutschein-Nr. '+nr;
+if(fuer)document.title='Gutschein für '+fuer+' · Astro Johnny';
+// Sternenhimmel
+function himmel(){const c=document.getElementById('himmel'),r=c.getBoundingClientRect(),d=2;
+ c.width=r.width*d;c.height=r.height*d;const x=c.getContext('2d');x.scale(d,d);
+ let s=11;const z=()=>(s=(s*16807)%2147483647)/2147483647;
+ for(let i=0;i<260;i++){const a=z()*r.width,b=z()*r.height,g=z()*1.3+.3;x.globalAlpha=.2+z()*.7;x.fillStyle=z()<.18?'#ecd082':'#fff';x.beginPath();x.arc(a,b,g,0,7);x.fill()}}
+himmel();addEventListener('resize',himmel);addEventListener('beforeprint',himmel);
+</script>
+</body>
+</html>

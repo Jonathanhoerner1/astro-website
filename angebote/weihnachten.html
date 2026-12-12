@@ -13,13 +13,18 @@
   .ausstattung b{display:block;color:#e8c77a;font-family:'Cormorant Garamond',serif;font-size:1.25rem;margin-bottom:6px}
   .ausstattung span{color:var(--dim);font-size:.95rem}
   .preiskasten .neu,.knopf{font-feature-settings:"lnum" 1;font-variant-numeric:lining-nums}
+  .zwei{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-top:30px}
+  .zwei .karte{text-align:center;padding:28px 24px}
+  .zwei h3{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:1.7rem;color:#e8c77a;margin:6px 0 10px}
+  .zwei p{color:var(--dim);margin-bottom:22px}
+  .gutschein-bild{display:block;max-width:620px;margin:34px auto 0;border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.55)}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="kopf">
     <a class="marke" href="/"><img src="bilder/kosmos-logo.png" alt="">Astro Johnny</a>
-    <nav><a href="#inhalt">Inhalt</a><a href="#preis">Preis</a><a href="#fragen">Fragen</a></nav>
+    <nav><a href="#geschenk">Verschenken</a><a href="#inhalt">Inhalt</a><a href="#preis">Preis</a><a href="#fragen">Fragen</a></nav>
   </header>
 
   <div class="held">
@@ -28,7 +33,7 @@
       <h1>Das persönlichste Geschenk, <em>das es gibt.</em></h1>
       <p class="lead">Deine vollständige Geburtsbild-Langfassung, 150 bis 160 Seiten, persönlich für dich erstellt. In der neuen Premium-Ausstattung: auf Wunsch mit einem Porträt im Gemälde-Stil auf dem Cover, Kapitel-Auftakten, Gold-Initialen und Siegel. Für dich selbst oder für einen Menschen, den du liebst.</p>
       <a class="knopf" href="#preis">Christmas Edition sichern · 123 €</a>
-      <p class="unter-knopf">Weihnachts-Sonderpreis · als PDF zum Verschenken oder Behalten</p>
+      <p class="unter-knopf"><a href="#geschenk" style="color:#e8c77a">Verschenken? Mit Gutschein für unter den Baum ✦</a><br>Weihnachts-Sonderpreis · als PDF zum Verschenken oder Behalten</p>
     </div>
     <div class="bild rahmen"><img src="bilder/weihnachten/buch-geschenk.jpg" alt="Geburtsbild-Analyse als Weihnachtsgeschenk"></div>
   </div>
@@ -39,7 +44,7 @@
 <section>
   <div class="eng">
     <div class="ueber">Ein Geschenk, das bleibt</div>
-    <h2>Nicht noch ein Gutschein. <em>Ein Spiegel.</em></h2>
+    <h2>Kein Geschenk für den Schrank. <em>Ein Spiegel.</em></h2>
     <ul class="haken" style="margin-top:24px">
       <li>Für den Menschen, der schon alles hat, außer einem klaren Blick auf sich selbst.</li>
       <li>Für dich, wenn du das neue Jahr bewusst beginnen willst.</li>
@@ -105,6 +110,31 @@
 
 <div class="ornament"><span>✦</span></div>
 
+<section id="geschenk">
+  <div class="wrap">
+    <div class="ueber zentriert">Noch kein Geschenk?</div>
+    <h2 class="zentriert">In zwei Minuten verschenkt. <em>Mit Gutschein für unter den Baum.</em></h2>
+    <p class="lead zentriert" style="max-width:720px;margin:18px auto 0">Du bekommst sofort einen Gutschein zum Ausdrucken. Auf Wunsch schicke ich ihn an Heiligabend um 8 Uhr direkt per Mail an den Menschen, den du beschenkst.</p>
+    <div class="zwei">
+      <div class="karte">
+        <div class="ueber">Überraschung</div>
+        <h3>Ich kenne die Geburtsdaten nicht</h3>
+        <p>Du gibst nur den Vornamen an. Die beschenkte Person löst den Gutschein mit ihren eigenen Geburtsdaten ein. Zustellung an dich oder am 24.12. direkt an sie.</p>
+        <a class="knopf" href="https://buy.stripe.com/4gMfZifzCgdXdBs0brenS07">Als Geschenk kaufen · 123 €</a>
+      </div>
+      <div class="karte">
+        <div class="ueber">Alles parat</div>
+        <h3>Ich kenne die Geburtsdaten</h3>
+        <p>Trag Datum, Uhrzeit und Ort der beschenkten Person direkt an der Kasse ein. Den Gutschein zum Ausdrucken bekommst du trotzdem.</p>
+        <a class="knopf" href="https://buy.stripe.com/8x200kcnq4vf690gapenS06">Mit Geburtsdaten kaufen · 123 €</a>
+      </div>
+    </div>
+    <img class="gutschein-bild" src="bilder/weihnachten/gutschein.jpg" alt="Gutschein für die High Premium Christmas Edition">
+  </div>
+</section>
+
+<div class="ornament"><span>✦</span></div>
+
 <section id="preis">
   <div class="eng">
     <div class="karte preiskasten">
@@ -122,7 +152,8 @@
   <div class="eng">
     <h2>Fragen</h2>
     <details><summary>Kommt sie noch vor Weihnachten?</summary><p>Ich schreibe jede Analyse selbst, deshalb gilt: Wer früh bestellt, bekommt sie früher. Du hörst innerhalb von 48 Stunden von mir, dann sage ich dir, wann deine Analyse fertig ist. Bei Bestellungen kurz vor dem Fest sage ich dir ehrlich, ob es noch klappt, sonst kommt die Analyse Anfang Januar.</p></details>
-    <details><summary>Wie verschenke ich sie?</summary><p>Gib beim Kauf einfach die Geburtsdaten der beschenkten Person ein und schreib mir kurz an hallo@astro-johnny.com, für wen sie ist. Das PDF schicke ich dir, du entscheidest, wie du es überreichst.</p></details>
+    <details><summary>Wie verschenke ich sie?</summary><p>Zwei Wege: Kennst du die Geburtsdaten nicht, wähl „Als Geschenk kaufen“. Du bekommst sofort einen Gutschein, die beschenkte Person löst ihn mit ihren Geburtsdaten ein. Auf Wunsch schicke ich ihn an Heiligabend um 8 Uhr direkt an sie. Kennst du die Daten, gib sie an der Kasse ein. Den Gutschein zum Ausdrucken bekommst du in beiden Fällen.</p></details>
+    <details><summary>Kommt das Geschenk rechtzeitig?</summary><p>Der Gutschein ja, sofort nach dem Kauf, auch noch an Heiligabend. Die Analyse selbst schreibe ich persönlich, sobald die Geburtsdaten da sind. Wann sie fertig ist, sage ich dir innerhalb von 48 Stunden.</p></details>
     <details><summary>Wie funktioniert das Porträt-Cover?</summary><p>Nach dem Kauf melde ich mich per Mail. Wenn du magst, schickst du mir ein Foto, daraus entsteht ein Porträt im Gemälde-Stil für das Cover. Ohne Foto bekommt die Analyse ein Kosmos-Cover. Beides ist gleich hochwertig.</p></details>
     <details><summary>Ich kenne die Geburtszeit nicht.</summary><p>Dann deute ich nur, was ohne Uhrzeit sicher ist, und sage dir, welche Kapitel dadurch kürzer werden. Die Uhrzeit steht oft in der Geburtsurkunde oder im Stammbuch.</p></details>
     <details><summary>Ist das Esoterik?</summary><p>Ich nutze das Geburtsbild als Werkzeug zur Selbsterkenntnis. Kein Schicksal, keine Vorhersagen. Was du liest, prüfst du an deinem Leben.</p></details>
