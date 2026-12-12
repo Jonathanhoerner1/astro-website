@@ -23,6 +23,8 @@ const ANGEBOTE = {
   langfassung_call: 'Langfassung + Call',
   christmas_edition: 'High Premium Christmas Edition',
   christmas_geschenk: '🎁 Christmas Edition als GESCHENK',
+  christmas_love: 'Astro Love Christmas Edition (Paar)',
+  christmas_love_geschenk: '🎁 Astro Love Christmas als GESCHENK',
   begleitung: 'Monats-Begleitung',
 };
 
@@ -135,13 +137,18 @@ module.exports = async function handler(req, res) {
   const rabatt = s.total_details && s.total_details.amount_discount
     ? ` (Rabatt ${euro(s.total_details.amount_discount, s.currency)} · Code eingelöst)` : '';
 
-  const geschenk = angebot === 'christmas_geschenk';
+  const geschenk = angebot === 'christmas_geschenk' || angebot === 'christmas_love_geschenk';
+  const paar = angebot === 'christmas_love';
   const nr = gutscheinNummer(s.id);
   const angaben = geschenk
     ? `Für: ${feld(s, 'fuer')}\n` +
       `Zustellung: ${feld(s, 'zustellung') === 'am24' ? `am 24.12. an ${feld(s, 'mailbeschenkt')}` : 'Gutschein an Käufer:in'}\n` +
       `Gutschein-Nr.: ${nr}\n` +
       `(Geburtsdaten kommen beim Einlösen per Mail)\n\n`
+    : paar
+    ? `Person 1: ${feld(s, 'person1')}\n` +
+      `Person 2: ${feld(s, 'person2')}\n` +
+      `Lieferung: ${feld(s, 'lieferung') === 'am24' ? 'pünktlich zu Heiligabend (24.12.)' : 'so bald wie möglich'}\n\n`
     : `Geburtsdatum: ${feld(s, 'geburtsdatum')}\n` +
       `Geburtszeit: ${feld(s, 'geburtszeit')}\n` +
       `Geburtsort: ${feld(s, 'geburtsort')}\n\n`;
@@ -171,7 +178,11 @@ module.exports = async function handler(req, res) {
   try {
     const raus = await bestaetigungSenden({
       email, name, angebot, betrag: euro(s.amount_total, s.currency), datum,
-      geschenk: geschenk ? { fuer: feld(s, 'fuer'), zustellung: feld(s, 'zustellung'), an: feld(s, 'mailbeschenkt'), nr } : null,
+      geschenk: geschenk ? {
+        fuer: feld(s, 'fuer'), zustellung: feld(s, 'zustellung'), an: feld(s, 'mailbeschenkt'), nr,
+        art: angebot === 'christmas_love_geschenk' ? 'love' : '',
+      } : null,
+      lieferung: paar ? feld(s, 'lieferung') : null,
     });
     if (!raus) throw new Error('keine Mail (Adresse oder Angebot fehlt)');
   } catch (e) {

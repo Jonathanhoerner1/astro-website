@@ -59,8 +59,8 @@ button.leise{background:transparent;color:var(--g2);border:1px solid var(--g)}
       <div class="ueber">✦ Ein Geschenk aus dem Kosmos ✦</div>
       <div class="fuer">für</div>
       <div class="name" id="name" contenteditable="true" spellcheck="false">dich</div>
-      <div class="titel">High Premium Christmas Edition</div>
-      <div class="text">Deine vollständige Geburtsbild-Analyse, 150 bis 160 Seiten, persönlich für dich erstellt. Auf Wunsch mit deinem Porträt im Gemälde-Stil auf dem Cover.</div>
+      <div class="titel" id="titel">High Premium Christmas Edition</div>
+      <div class="text" id="gtext">Deine vollständige Geburtsbild-Analyse, 150 bis 160 Seiten, persönlich für dich erstellt. Auf Wunsch mit deinem Porträt im Gemälde-Stil auf dem Cover.</div>
       <div class="linie"></div>
       <div class="fuss">
         <div><span id="von-label">von</span><b id="von" contenteditable="true" spellcheck="false">Astro Johnny</b></div>
@@ -75,7 +75,7 @@ button.leise{background:transparent;color:var(--g2);border:1px solid var(--g)}
   <p style="margin:-8px 0 0;color:#8f84a3;font-size:14px;text-align:center">Tipp: Auf die Namen tippen, dann kannst du sie ändern.</p>
   <div style="display:none">
   </div>
-  <div class="einloesen">
+  <div class="einloesen" id="einloesen">
     <strong>So wird der Gutschein eingelöst:</strong> Die beschenkte Person schickt ihr Geburtsdatum, ihre Geburtszeit (so genau wie möglich) und ihren Geburtsort an <strong>hallo@astro-johnny.com</strong>, gern mit der Gutschein-Nummer. Wer mag, legt ein Foto für das Porträt-Cover dazu. Dann melde ich mich innerhalb von 48 Stunden und sage, wann die Analyse fertig ist.
   </div>
 </div>
@@ -87,6 +87,14 @@ if(fuer)document.getElementById('name').textContent=fuer;
 if(von)document.getElementById('von').textContent=von;
 if(nr)document.getElementById('nr').textContent='Gutschein-Nr. '+nr;
 if(fuer)document.title='Gutschein für '+fuer+' · Astro Johnny';
+// Produktart: ?art=love = Astro Love · Christmas Edition (Paaranalyse); ohne = High Premium Christmas Edition
+if(q.get('art')==='love'){
+ document.getElementById('titel').textContent='Astro Love · Christmas Edition – eure Paaranalyse';
+ document.getElementById('gtext').textContent='Eure Paaranalyse in Premium-Ausstattung, über 100 Seiten, persönlich für euch erstellt: Synastrie-Rad, Composit, euer Jahr 2027 und die Raunächte zu zweit.';
+ if(!fuer)document.getElementById('name').textContent='euch';
+ document.getElementById('einloesen').innerHTML='<strong>So wird der Gutschein eingelöst:</strong> Das Paar schickt von beiden Vorname, Geburtsdatum, Geburtszeit (so genau wie möglich) und Geburtsort an <strong>hallo@astro-johnny.com</strong>, gern mit der Gutschein-Nummer. Dann melde ich mich innerhalb von 48 Stunden und sage, wann die Analyse fertig ist.';
+ document.title=(fuer?'Gutschein für '+fuer:'Gutschein Astro Love')+' · Astro Johnny';
+}
 // Sternenhimmel
 function himmel(){const c=document.getElementById('himmel'),r=c.getBoundingClientRect(),d=2;
  c.width=r.width*d;c.height=r.height*d;const x=c.getContext('2d');x.scale(d,d);

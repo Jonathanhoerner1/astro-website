@@ -53,6 +53,24 @@ const TEXTE = {
       'Kennst du die Geburtsdaten schon und willst es ihr leichter machen? Antworte einfach auf diese Mail.',
     ],
   },
+  christmas_love: {
+    art: 'pdf', titel: 'Eure Astro Love Christmas Edition', produkt: 'Astro Love · Christmas Edition (Paaranalyse)', betreff: 'Danke & frohe Weihnachten! Eure Paaranalyse ist bestellt ✦',
+    absaetze: [
+      'schön, dass ihr da seid, und frohe Weihnachten! Deine Bestellung ist angekommen.',
+      'Mit euren beiden Geburtsdaten rechne ich eure Charts übereinander und erstelle eure Paaranalyse in Premium-Ausstattung: euer Synastrie-Rad, euer Composit, was ihr einander bringt, Anziehung und Verbindlichkeit, euer Jahr 2027, die Raunächte zu zweit und zum Schluss einen Brief an euch beide. Persönlich für euch erstellt, als PDF an diese Mail.',
+      '__LIEFERUNG__',
+      'Falls eine Geburtszeit nicht genau bekannt ist oder du dich bei den Daten vertippt hast: Antworte einfach auf diese Mail. Verschenkst du die Analyse an ein Paar? Hier ist dein Gutschein zum Ausdrucken, die Namen kannst du selbst eintragen: <a href="https://www.astro-johnny.com/angebote/gutschein.html?art=love" style="color:#c9a45c;">Gutschein öffnen</a>.',
+    ],
+  },
+  christmas_love_geschenk: {
+    art: 'pdf', titel: 'Euer Geschenk ist bereit', produkt: 'Astro Love · Christmas Edition (Geschenk)', betreff: 'Dein Weihnachtsgeschenk ist bereit: der Gutschein für die Paaranalyse ✦',
+    absaetze: [
+      'danke dir und frohe Weihnachten! Du verschenkst die Astro Love Christmas Edition: eine Paaranalyse mit über 100 Seiten in Premium-Ausstattung, mit Synastrie-Rad, Composit, dem Jahr 2027 und den Raunächten zu zweit.',
+      '__GUTSCHEIN__',
+      'So geht es weiter: Das Paar schickt mir zum Einlösen von beiden Vorname, Geburtsdatum, Geburtszeit und Geburtsort an hallo@astro-johnny.com. Dann melde ich mich innerhalb von 48 Stunden und sage, wann die Analyse fertig ist.',
+      'Kennst du die Geburtsdaten der beiden schon und willst es ihnen leichter machen? Antworte einfach auf diese Mail.',
+    ],
+  },
   begleitung: {
     art: 'dienst', titel: 'Deine Monats-Begleitung', betreff: 'Danke! Deine Begleitung startet ✦',
     absaetze: [
@@ -72,32 +90,44 @@ function esc(s) {
   return String(s ?? '').replace(/[&<>"]/g, (z) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[z]));
 }
 
-function gutscheinLink({ fuer, von, nr }) {
+function gutscheinLink({ fuer, von, nr, art }) {
   const q = new URLSearchParams();
   if (fuer && fuer !== '–') q.set('fuer', fuer);
   if (von) q.set('von', von);
   if (nr) q.set('nr', nr);
+  if (art) q.set('art', art);
   return `https://www.astro-johnny.com/angebote/gutschein.html?${q.toString()}`;
 }
 
 function gutscheinBlock(g, von) {
+  const love = g.art === 'love';
   const zustellung = g.zustellung === 'am24'
-    ? `An Heiligabend bekommt ${esc(g.fuer)} den Gutschein zusätzlich direkt von mir per Mail${g.an && g.an !== '–' ? ` (an ${esc(g.an)})` : ''}, mit deinem Namen als Absender. Du musst nichts mehr tun.`
+    ? `An Heiligabend ${love ? 'bekommen' : 'bekommt'} ${esc(g.fuer)} den Gutschein zusätzlich direkt von mir per Mail${g.an && g.an !== '–' ? ` (an ${esc(g.an)})` : ''}, mit deinem Namen als Absender. Du musst nichts mehr tun.`
     : 'Druck ihn aus oder schick ihn weiter, wie es für dich passt.';
   return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:4px 0 22px 0;background:#26183f;border:1px solid ${GOLD};border-radius:10px;">
 <tr><td style="padding:20px 18px;text-align:center;font-family:${SANS};font-size:15px;line-height:1.6;color:${TEXT};">
 <div style="font-size:11px;letter-spacing:3px;color:${GOLD};text-transform:uppercase;">Dein Gutschein</div>
-<div style="font-family:${SERIF};font-size:30px;color:${HELL};margin:6px 0 2px 0;">für ${esc(g.fuer && g.fuer !== '–' ? g.fuer : 'deinen Lieblingsmenschen')}</div>
+<div style="font-family:${SERIF};font-size:30px;color:${HELL};margin:6px 0 2px 0;">für ${esc(g.fuer && g.fuer !== '–' ? g.fuer : (love ? 'euer Lieblingspaar' : 'deinen Lieblingsmenschen'))}</div>
+${love ? `<div style="color:${GOLD};font-size:14px;margin-bottom:4px;">Astro Love · Christmas Edition – eure Paaranalyse</div>` : ''}
 <div style="color:${LEISE};font-size:13px;margin-bottom:14px;">Gutschein-Nr. ${esc(g.nr)}</div>
-<a href="${gutscheinLink({ fuer: g.fuer, von, nr: g.nr })}" style="display:inline-block;background:${GOLD};color:${KARTE};font-weight:600;text-decoration:none;padding:12px 24px;border-radius:999px;">Gutschein öffnen und drucken</a>
+<a href="${gutscheinLink({ fuer: g.fuer, von, nr: g.nr, art: g.art })}" style="display:inline-block;background:${GOLD};color:${KARTE};font-weight:600;text-decoration:none;padding:12px 24px;border-radius:999px;">Gutschein öffnen und drucken</a>
 <div style="margin-top:14px;">${zustellung}</div>
 </td></tr></table>`;
 }
 
-function mailBauen({ angebot, vorname, betrag, datum, geschenk, name }) {
+const LIEFERTEXT = {
+  am24: 'Du hast dir gewünscht, dass eure Analyse pünktlich zu Heiligabend ankommt: Sie liegt am 24.12. in deinem Postfach.',
+  sofort: 'Du hast „so bald wie möglich“ gewählt: Ich mache mich direkt an die Arbeit und schicke euch die Analyse, sobald sie fertig ist.',
+};
+
+function mailBauen({ angebot, vorname, betrag, datum, geschenk, name, lieferung }) {
   const t = TEXTE[angebot];
   if (!t) return null;
-  const p = (x) => (x === '__GUTSCHEIN__' ? (geschenk ? gutscheinBlock(geschenk, vorname) : '') : `<p style="margin:0 0 16px 0;">${x}</p>`);
+  const p = (x) => {
+    if (x === '__GUTSCHEIN__') return geschenk ? gutscheinBlock(geschenk, vorname) : '';
+    if (x === '__LIEFERUNG__') return `<p style="margin:0 0 16px 0;">${LIEFERTEXT[lieferung === 'am24' ? 'am24' : 'sofort']}</p>`;
+    return `<p style="margin:0 0 16px 0;">${x}</p>`;
+  };
   const html = `<!doctype html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(t.betreff)}</title></head>
 <body style="margin:0;padding:0;background:${GRUND};">
@@ -135,11 +165,11 @@ Jonathan Hörner · Eschenbach 12 · 91224 Pommelsbrunn<br>
   return { betreff: t.betreff, html };
 }
 
-async function bestaetigungSenden({ email, name, angebot, betrag, datum, geschenk }) {
+async function bestaetigungSenden({ email, name, angebot, betrag, datum, geschenk, lieferung }) {
   const schluessel = process.env.BREVO_API_KEY;
   if (!schluessel || !email) return false;
   const vorname = String(name || '').trim().split(/\s+/)[0] || '';
-  const mail = mailBauen({ angebot, vorname, betrag, datum, geschenk, name });
+  const mail = mailBauen({ angebot, vorname, betrag, datum, geschenk, name, lieferung });
   if (!mail) return false;
   const antwort = await fetch('https://api.brevo.com/v3/smtp/email', {
     method: 'POST',
