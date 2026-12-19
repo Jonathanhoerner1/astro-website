@@ -149,6 +149,51 @@
     box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
   }
 
+  /* Menü: Knopf fürs Handy + aufklappbare Liste */
+  .nav-links .nur-mobil { display: none; }
+  .nav-knopf {
+    display: none; width: 42px; height: 42px; padding: 0;
+    background: transparent; border: 1px solid rgba(212, 175, 55, 0.45);
+    cursor: pointer; position: relative;
+  }
+  .nav-knopf span {
+    position: absolute; left: 11px; right: 11px; height: 1.5px;
+    background: var(--gold); transition: transform 0.3s ease, opacity 0.2s ease, top 0.3s ease;
+  }
+  .nav-knopf span:nth-child(1) { top: 14px; }
+  .nav-knopf span:nth-child(2) { top: 20px; }
+  .nav-knopf span:nth-child(3) { top: 26px; }
+  nav.offen .nav-knopf span:nth-child(1) { top: 20px; transform: rotate(45deg); }
+  nav.offen .nav-knopf span:nth-child(2) { opacity: 0; }
+  nav.offen .nav-knopf span:nth-child(3) { top: 20px; transform: rotate(-45deg); }
+  section[id], div[id="stimmen"], div[id="farbwelten"] { scroll-margin-top: 84px; }
+  @media (max-width: 1080px) {
+    .nav-right { gap: 14px; }
+    .nav-knopf { display: block; }
+    .nav-links .nur-mobil { display: block; }
+    .nav-links {
+      display: none; position: absolute; top: 100%; left: 0; right: 0;
+      flex-direction: column; gap: 0; padding: 6px 0 14px;
+      background: rgba(15, 17, 23, 0.97);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+      max-height: calc(100vh - 70px); overflow-y: auto;
+    }
+    nav.offen .nav-links { display: flex; }
+    .nav-links a { display: block; padding: 16px 24px; font-size: 14px; letter-spacing: 0.16em; }
+    .nav-links a::after { display: none; }
+    .nav-links li + li { border-top: 1px solid rgba(212, 175, 55, 0.08); }
+  }
+  @media (max-width: 500px) {
+    .nav-brand { gap: 8px; }
+    .nav-right { gap: 10px; }
+    .nav-cta { white-space: nowrap; padding: 9px 10px !important; letter-spacing: 0.08em; }
+    .nav-knopf { width: 38px; height: 38px; }
+    .nav-knopf span { left: 9px; right: 9px; }
+    .nav-knopf span:nth-child(1) { top: 12px; } .nav-knopf span:nth-child(2) { top: 18px; } .nav-knopf span:nth-child(3) { top: 24px; }
+    nav.offen .nav-knopf span:nth-child(1), nav.offen .nav-knopf span:nth-child(3) { top: 18px; }
+  }
+  @media (max-width: 380px) { .nav-cta { display: none; } }
+
   /* ============ HERO (Section 1) ============ */
   .hero {
     min-height: 100vh;
@@ -1392,7 +1437,6 @@
     .workshop-fakten li { grid-template-columns: 1fr; gap: 2px; }
     .workshop-actions a { width: 100%; justify-content: center; }
     nav { padding: 14px 20px; }
-    .nav-links { display: none; }
     .nav-cta { padding: 8px 16px; font-size: 10px; }
     .nav-brand img { height: 32px; }
     .nav-brand .name { font-size: 15px; }
@@ -1476,12 +1520,16 @@
     </div>
   </div>
   <div class="nav-right">
-    <ul class="nav-links">
+    <ul class="nav-links" id="navMenue">
       <li><a href="#angebot">Angebot</a></li>
       <li><a href="#vertrauen">Über mich</a></li>
       <li><a href="#produkte">Produkte</a></li>
+      <li><a href="#stimmen">Stimmen</a></li>
+      <li><a href="#newsletter">Newsletter</a></li>
+      <li class="nur-mobil"><a href="#kontaktformular">Kontakt</a></li>
     </ul>
     <a href="#kontakt" class="nav-cta">Reading buchen</a>
+    <button type="button" class="nav-knopf" id="navKnopf" aria-label="Menü öffnen" aria-expanded="false" aria-controls="navMenue"><span></span><span></span><span></span></button>
   </div>
 </nav>
 
@@ -1601,7 +1649,7 @@
       <h2 class="founder-name" style="font-size: 38px; margin-bottom: 24px;"><img src="jonathan-avatar.jpg" width="360" height="360" loading="lazy" alt="Jonathan Hörner" class="founder-avatar"><span>Jonathan <em>Hörner</em></span></h2>
       <p>2021 begann meine Reise mit Astrologie.</p>
       <p>2022 beschäftigte ich mich intensiv mit den inneren Zwängen und unbewussten Mustern hinter den Sternzeichen und Konstellationen.</p>
-      <p>Durch die Ausbildung in der AstroPolarity-Lehre (2023–2024) vertiefte sich dieser Blick nochmals erheblich: Astrologie wurde für mich immer mehr zu einem Werkzeug, um tiefe emotionale Prägungen und unbewusste Dynamiken sichtbar zu machen.</p>
+      <p>Durch die Ausbildung in der Astropolarity-Lehre (2023–2024) vertiefte sich dieser Blick nochmals erheblich: Astrologie wurde für mich immer mehr zu einem Werkzeug, um tiefe emotionale Prägungen und unbewusste Dynamiken sichtbar zu machen.</p>
       <p>2024 entstand <em>„Kosmos verstehen“</em>. 2025 folgten die Community und diese Plattform.</p>
     </div>
   </div>
@@ -1672,9 +1720,9 @@
 
     <div class="product">
       <div class="product-num">iii</div>
-      <h3 class="product-title">Astroanalyse, software-gestützt</h3>
+      <h3 class="product-title">Astroanalyse, softwaregestützt</h3>
       <p class="product-tagline">140 Seiten · ausführlich</p>
-      <p class="product-desc">Die umfangreiche Variante: 140 Seiten, software-gestützt erstellt. Detaillierte Aufschlüsselung aller Planeten, Häuser, Aspekte und Strukturanteile — zum Lesen, Wiederlesen und Vertiefen.</p>
+      <p class="product-desc">Die umfangreiche Variante: 140 Seiten, softwaregestützt erstellt. Detaillierte Aufschlüsselung aller Planeten, Häuser, Aspekte und Strukturanteile — zum Lesen, Wiederlesen und Vertiefen.</p>
       <div class="product-footer">
         <div class="product-price">55<small>,00&nbsp;€</small></div>
         <a href="#kontaktformular" class="product-link" data-anliegen="Astroanalyse, software-gestützt">Anfragen →</a>
@@ -1721,7 +1769,7 @@
     <div class="product">
       <img class="product-bild" src="malbuch.jpg" width="1200" height="675" loading="lazy" alt="Cover des Kinderbuchs „Mein erstes Astro-Lernbuch“">
       <div class="product-num">vi</div>
-      <h3 class="product-title">Astrologie Malbuch</h3>
+      <h3 class="product-title">Astrologie-Malbuch</h3>
       <p class="product-tagline">Mein Erstes Astro-Lernbuch</p>
       <p class="product-desc">Farbenfroher Kosmos zum Lernen und Malen — der spielerische Einstieg für die Jüngsten. Auf Amazon erhältlich.</p>
       <div class="product-footer">
@@ -2193,7 +2241,7 @@ Ich fühle mich selbst ertappt, was ich da so lese 😂</blockquote>
     </p>
     <ul>
       <li>Vor- und Nachname</li>
-      <li>Geburtsdatum, Geburtsuhrzeit (sofern bekannt), Geburtsort</li>
+      <li>Geburtsdatum, Geburtszeit (sofern bekannt), Geburtsort</li>
       <li>E-Mail-Adresse</li>
       <li>Rechnungsadresse (sofern erforderlich)</li>
     </ul>
@@ -2526,6 +2574,21 @@ Ich fühle mich selbst ertappt, was ich da so lese 😂</blockquote>
     name.innerHTML=b.dataset.titel+'<small>'+b.dataset.text+'</small>';
     if(sel){ for(var o of sel.options){ if(o.value.replace('&amp;','&')===b.dataset.titel.replace('&amp;','&')) sel.value=o.value; } }
   });
+})();
+</script>
+<script>
+(function () {
+  var nav = document.querySelector('nav'), knopf = document.getElementById('navKnopf');
+  if (!nav || !knopf) return;
+  function setze(offen) {
+    nav.classList.toggle('offen', offen);
+    knopf.setAttribute('aria-expanded', offen ? 'true' : 'false');
+    knopf.setAttribute('aria-label', offen ? 'Menü schließen' : 'Menü öffnen');
+  }
+  knopf.addEventListener('click', function () { setze(!nav.classList.contains('offen')); });
+  nav.addEventListener('click', function (e) { if (e.target.closest('a')) setze(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setze(false); });
+  document.addEventListener('click', function (e) { if (!nav.contains(e.target)) setze(false); });
 })();
 </script>
 </body>
